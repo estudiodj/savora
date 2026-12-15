@@ -69,6 +69,8 @@ nav.principal a:hover{color:var(--papaya)}
 .clientes p{text-align:center;font-weight:700;margin-bottom:12px;padding-inline:16px}
 .cinta{display:flex;width:max-content;animation:correr 30s linear infinite}
 .cinta span{font-family:'Gloock',serif;font-size:28px;padding:0 34px;white-space:nowrap}
+.clientes:has(.cinta[hidden]) p{margin-bottom:0}
+@media(max-width:600px){.clientes{padding-block:12px}.clientes p{font-size:14px;margin-bottom:8px}.cinta span{font-size:19px;padding:0 16px}.cinta span::after{margin-left:16px}}
 .cinta span::after{content:"•";color:var(--aji);margin-left:34px}
 @keyframes correr{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.cinta{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
@@ -369,7 +371,9 @@ footer .grande{font-family:'Gloock',serif;font-size:clamp(34px,5vw,58px);margin-
 <script>
 {
 /* ===== NOMBRES DE CLIENTES (cámbialos por los reales) ===== */
-const clientes=['Cliente 1','Agencia 2','Restaurante 3','Marca 4','Cliente 5','Agencia 6'];
+/* Escribe aquí los nombres reales entre comillas y separados por comas, por ejemplo: ['Restaurante El Sabor','Café Andino'].
+   Mientras la lista esté vacía, la cinta de nombres no se muestra. */
+const clientes=[];
 
 /* ===== CATEGORÍAS: puedes añadir o quitar ===== */
 const cats={
@@ -401,6 +405,7 @@ const $=id=>document.getElementById(id);
 
 /* Clientes: se repiten dos veces para que la cinta no se corte */
 $('cinta').innerHTML=[...clientes,...clientes].map(c=>`<span>${c}</span>`).join('');
+if(!clientes.length)$('cinta').hidden=true;
 
 /* Servicios */
 const servicios=[
