@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Savora fotografía</title>
+<meta name="claude:search" content="Sitio web de Savora, estudio de fotografía de alimentos en Madrid especializado en comida latinoamericana. Tiene portada con botón de presupuesto, portafolio filtrable por categorías, servicios como fotos para Google Maps y tarjetas NFC de reseñas, forma de trabajo, quiénes somos y un formulario de presupuesto. Tonos arena, lima, mandarina y verde azulado, con títulos grandes; es como la web de un fotógrafo gastronómico o una landing page de estudio.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Savora: fotografía de alimentos en Madrid para restaurantes latinoamericanos. Fotos para Google Maps, tarjetas NFC de reseñas, marketing y webs sencillas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== COLORES: cambia aquí y cambia toda la web ===== */
+:root{color-scheme:light;--fondo:#FBFAF6;--cacao:#1E2A2E;--papaya:#FF7A45;--maiz:#CDE86F;--aji:#FF6A3D;--verde:#0E5A5C;--crema:#F1EEE6;--tinta:#1E2A2E;--suave:#5F6B6D;--linea:#E6E2D8}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:16px/1.6 'Figtree',Arial,sans-serif;background:var(--fondo);color:var(--tinta);overflow-x:clip}
+h1,h2,h3,.logo{font-family:'Gloock',Georgia,serif;font-weight:400;line-height:1.05}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(32px,4.5vw,50px);margin-bottom:14px}
+.intro{color:var(--suave);max-width:640px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:40px;background:var(--aji);color:#fff;font:700 15px 'Figtree',sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--cacao)}
+.btn.claro{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.claro:hover{background:var(--maiz);color:var(--cacao);border-color:var(--maiz)}
+:focus-visible{outline:3px solid var(--maiz);outline-offset:2px}
+
+/* ===== MENÚ SUPERIOR ===== */
+header{position:sticky;top:0;z-index:30;background:#fff;color:var(--tinta);box-shadow:0 2px 12px rgba(43,26,19,.08);display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px)}
+.logo{font-size:30px;text-decoration:none;color:var(--tinta)}
+.logo span{color:var(--papaya)}
+nav.principal{display:flex;gap:22px;margin-left:auto}
+nav.principal a{text-decoration:none;font-weight:500}
+nav.principal a:hover{color:var(--papaya)}
+.der{display:flex;gap:10px;align-items:center}
+.mas-btn{background:none;border:1.5px solid var(--tinta);color:var(--tinta);border-radius:40px;min-height:44px;padding:0 18px;font:700 15px 'Figtree',sans-serif;cursor:pointer}
+.mas-btn:hover{background:var(--maiz);border-color:var(--maiz)}
+@media(max-width:900px){nav.principal{display:none}.der{margin-left:auto}.der .btn{display:none}}
+
+/* panel "Más" de arriba a la derecha */
+.panel-mas{position:fixed;top:0;right:0;width:min(380px,100%);height:100%;background:var(--verde);color:#fff;z-index:50;padding:24px;overflow-y:auto;transform:translateX(100%);transition:transform .3s}
+.panel-mas.abierto{transform:none}
+.velo{position:fixed;inset:0;background:rgba(20,12,8,.55);z-index:40}
+.panel-mas .cerrar{float:right;background:none;border:0;color:#fff;font-size:32px;cursor:pointer;width:44px;height:44px}
+.panel-mas h3{font-size:28px;margin:6px 0 18px;color:var(--maiz)}
+.panel-mas p.t{font-size:13px;color:#cfe8dd;margin:18px 0 8px}
+.panel-mas a{display:block;padding:10px 0;border-bottom:1px solid #2c8268;text-decoration:none;font-size:17px}
+.panel-mas a:hover{color:var(--maiz)}
+
+/* ===== PORTADA ===== */
+.hero{background:var(--crema);color:var(--tinta);display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,6.5vw,84px);margin-bottom:18px}
+.hero h1 em{background:var(--maiz);color:var(--cacao);font-style:normal;padding:0 .15em;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{font-size:18px;color:var(--suave);max-width:520px;margin-bottom:28px}
+.hero .lugar{display:inline-block;background:var(--verde);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:30px;margin-bottom:18px}
+.hero .botones{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn:not(.claro):hover{background:var(--cacao)}
+.hero-foto{box-shadow:0 20px 50px rgba(30,42,46,.18)}
+.hero-foto{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:#1a0f0a}
+.hero-foto svg,.hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-foto{max-width:520px}}
+
+/* ===== CLIENTES (nombres que corren) ===== */
+.clientes{background:var(--maiz);color:var(--cacao);padding-block:26px;overflow:hidden}
+.clientes p{text-align:center;font-weight:700;margin-bottom:12px;padding-inline:16px}
+.cinta{display:flex;width:max-content;animation:correr 30s linear infinite}
+.cinta span{font-family:'Gloock',serif;font-size:28px;padding:0 34px;white-space:nowrap}
+.cinta span::after{content:"•";color:var(--aji);margin-left:34px}
+@keyframes correr{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.cinta{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
+
+/* ===== PORTAFOLIO ===== */
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0}
+.filtros button{min-height:44px;padding:0 18px;border-radius:40px;border:1.5px solid var(--linea);background:#fff;color:var(--tinta);font:500 15px 'Figtree',sans-serif;cursor:pointer}
+.filtros button.activo{background:var(--cacao);border-color:var(--cacao);color:#fff}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px}
+.foto{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;padding:16px;color:#fff}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto .pie{position:relative;z-index:1}
+.foto .pie small{font-weight:700;font-size:14px;opacity:1}
+.foto .pie b{display:block;font-family:'Gloock',serif;font-weight:400;font-size:22px;line-height:1.1}
+.foto .pie small{font-size:13px;opacity:.9}
+.foto:has(img)::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 55%,rgba(20,12,8,.75))}
+.foto:has(img) .pie{z-index:2}
+.nota{font-size:13px;color:var(--suave);margin-top:14px}
+
+/* ===== QUÉ TRABAJAMOS ===== */
+.oscuro{background:var(--crema);color:var(--tinta)}
+.servicios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:30px}
+.servicios div{background:#fff;padding:26px;border-radius:20px;box-shadow:0 6px 20px rgba(30,42,46,.07)}
+.servicios h3{font-size:25px;color:var(--verde);margin-bottom:8px}
+.servicios p{color:var(--suave);font-size:15px}
+.europa{margin-top:34px;font-family:'Gloock',serif;font-size:clamp(24px,3vw,34px);line-height:1.2;max-width:860px}
+.europa b{color:var(--verde);font-weight:400}
+
+/* ===== CÓMO TRABAJAMOS ===== */
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px;margin-top:30px;counter-reset:paso}
+.pasos div{border-top:4px solid var(--maiz);padding-top:16px}
+.pasos div::before{counter-increment:paso;content:counter(paso);font-family:'Gloock',serif;font-size:56px;color:var(--papaya);line-height:1;display:block;margin-bottom:6px}
+.pasos h3{font-size:24px;margin-bottom:6px}
+.pasos p{color:var(--suave);font-size:15px}
+
+/* ===== QUIÉNES SOMOS ===== */
+.somos{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.somos .foto{aspect-ratio:4/5;background:linear-gradient(150deg,#E0442B,#F3B83A)}
+.somos p{font-size:17px;margin-bottom:14px}
+@media(max-width:820px){.somos{grid-template-columns:1fr}.somos .foto{max-width:420px}}
+
+/* ===== FORMULARIO ===== */
+.presupuesto{background:var(--verde);color:#fff}
+.presupuesto .intro{color:#d4ebe8}
+.presupuesto form{color:var(--tinta)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;background:#fff;padding:clamp(18px,3vw,34px);border-radius:24px;max-width:980px}
+form .ancho{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--linea);border-radius:12px;font:16px 'Figtree',sans-serif;background:var(--fondo);color:var(--tinta)}
+textarea{min-height:130px;resize:vertical}
+.radios{display:flex;gap:18px;flex-wrap:wrap}
+.radios label,.check label{display:flex;align-items:center;gap:8px;font-weight:500;min-height:44px}
+.radios input,.check input{width:20px;min-height:20px;height:20px;accent-color:var(--aji)}
+.ayuda{font-size:13px;color:var(--suave);margin-top:4px}
+.gracias{grid-column:1/-1;background:var(--verde);color:#fff;padding:18px;border-radius:14px}
+@media(max-width:640px){form{grid-template-columns:1fr}}
+
+/* ===== PIE DE PÁGINA ===== */
+footer{background:var(--cacao);color:#fff}
+.pie-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
+footer h3{font-size:22px;color:var(--maiz);margin-bottom:12px}
+footer a{display:block;text-decoration:none;padding:4px 0;color:#e2f2ea}
+footer a:hover{color:var(--maiz)}
+footer .grande{font-family:'Gloock',serif;font-size:clamp(34px,5vw,58px);margin-bottom:16px}
+.legal{border-top:1px solid #3a4a4f;margin-top:40px;padding-top:20px;font-size:13px;color:#cfe8dd;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media(max-width:820px){.pie-grid{grid-template-columns:1fr 1fr}.pie-grid>div:first-child{grid-column:1/-1}}
+
+/* ===== BOTÓN DE PRESUPUESTO SIEMPRE VISIBLE ===== */
+.flotante{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;box-shadow:0 8px 24px rgba(43,26,19,.35)}
+</style>
+</head>
+<body>
+
+<!-- ================= MENÚ ================= -->
+<header>
+  <a class="logo" href="#inicio">Savora<span>.</span></a>
+  <nav class="principal">
+    <a href="#portafolio">Portafolio</a>
+    <a href="#servicios">Qué hacemos</a>
+    <a href="#como">Cómo trabajamos</a>
+    <a href="#somos">Quiénes somos</a>
+  </nav>
+  <div class="der">
+    <a class="btn" href="#presupuesto">Presupuesto</a>
+    <button class="mas-btn" id="mas-btn" aria-label="Abrir menú">Menú ☰</button>
+  </div>
+</header>
+
+<!-- Panel del botón de arriba a la derecha: aquí añades más categorías -->
+<div class="velo" id="velo" hidden></div>
+<aside class="panel-mas" id="panel-mas" aria-label="Más secciones">
+  <button class="cerrar" id="cerrar" aria-label="Cerrar">×</button>
+  <h3>Explora Savora</h3>
+  <p class="t">La web</p>
+  <a href="#portafolio">Portafolio</a>
+  <a href="#servicios">Qué hacemos</a>
+  <a href="#como">Cómo trabajamos</a>
+  <a href="#somos">Quiénes somos</a>
+  <a href="#presupuesto">Solicitar presupuesto</a>
+  <p class="t">Más categorías de fotos</p>
+  <div id="lista-mas"></div>
+</aside>
+
+<!-- ================= PORTADA ================= -->
+<!-- Para poner vuestra foto: sube portada.jpg al repositorio y se verá aquí en lugar del dibujo -->
+<section class="band hero" id="inicio">
+  <div>
+    <span class="lugar">Fotografía de alimentos en Madrid</span>
+    <h1>Hacemos que la comida <em>se saboree</em> con los ojos.</h1>
+    <p>Somos Daniela y Juan, y Savora es nuestro estudio de fotografía gastronómica en Madrid. Ayudamos a restaurantes y negocios de comida latinoamericana a lucirse donde sus clientes los buscan primero: Google Maps, redes y su carta. Fotos de calidad a buen precio.</p>
+    <div class="botones">
+      <a class="btn" href="#presupuesto">Solicitar presupuesto</a>
+      <a class="btn claro" href="#portafolio">Ver portafolio</a>
+    </div>
+  </div>
+  <div class="hero-foto">
+    <svg viewBox="0 0 600 600" aria-hidden="true">
+      <defs>
+        <linearGradient id="mesa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3423"/><stop offset="1" stop-color="#2e1a11"/></linearGradient>
+        <radialGradient id="plato" cx=".4" cy=".35"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e1d6"/></radialGradient>
+        <radialGradient id="cafe" cx=".4" cy=".4"><stop offset="0" stop-color="#8a5432"/><stop offset="1" stop-color="#3b1f10"/></radialGradient>
+      </defs>
+      <rect width="600" height="600" fill="url(#mesa)"/>
+      <g stroke="#3e2417" stroke-width="2" opacity=".5"><path d="M0 120 Q300 100 600 140"/><path d="M0 300 Q300 280 600 320"/><path d="M0 470 Q300 450 600 490"/></g>
+      <!-- servilleta -->
+      <rect x="380" y="330" width="230" height="290" rx="8" fill="#E0442B" transform="rotate(-12 490 470)"/>
+      <!-- plato principal: ceviche -->
+      <ellipse cx="270" cy="300" rx="190" ry="190" fill="#000" opacity=".3" transform="translate(14 18)"/>
+      <circle cx="270" cy="300" r="190" fill="url(#plato)"/>
+      <circle cx="270" cy="300" r="140" fill="#f4ede3"/>
+      <g>
+        <circle cx="230" cy="270" r="38" fill="#fbf1e4"/><circle cx="300" cy="255" r="34" fill="#f7e6d4"/>
+        <circle cx="315" cy="325" r="40" fill="#fbf1e4"/><circle cx="240" cy="340" r="32" fill="#f7e6d4"/>
+        <circle cx="270" cy="300" r="26" fill="#fff6ea"/>
+        <path d="M180 230 q30 -20 60 0" stroke="#7b2a6b" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M300 210 q30 -10 50 15" stroke="#7b2a6b" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M330 370 q-20 25 -55 20" stroke="#7b2a6b" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <circle cx="210" cy="375" r="22" fill="#F3B83A"/><circle cx="205" cy="370" r="8" fill="#ffd977"/>
+        <circle cx="355" cy="285" r="20" fill="#F3B83A"/><circle cx="350" cy="280" r="7" fill="#ffd977"/>
+        <g fill="#4c8a3a"><ellipse cx="255" cy="235" rx="10" ry="5" transform="rotate(30 255 235)"/><ellipse cx="290" cy="345" rx="10" ry="5" transform="rotate(-20 290 345)"/><ellipse cx="335" cy="250" rx="9" ry="5"/><ellipse cx="225" cy="305" rx="9" ry="5" transform="rotate(60 225 305)"/></g>
+        <g fill="#E0442B"><circle cx="270" cy="250" r="5"/><circle cx="300" cy="300" r="5"/><circle cx="250" cy="320" r="4"/><circle cx="320" cy="350" r="4"/></g>
+      </g>
+      <!-- limas -->
+      <circle cx="505" cy="150" r="48" fill="#000" opacity=".3" transform="translate(8 10)"/>
+      <circle cx="505" cy="150" r="48" fill="#6fae3c"/><circle cx="505" cy="150" r="40" fill="#d6ec9a"/>
+      <g stroke="#a9cf62" stroke-width="3"><path d="M505 112v76M467 150h76M478 123l54 54M532 123l-54 54"/></g>
+      <!-- café -->
+      <circle cx="110" cy="510" r="66" fill="#000" opacity=".3" transform="translate(10 12)"/>
+      <circle cx="110" cy="510" r="66" fill="#f4ede3"/><circle cx="110" cy="510" r="50" fill="url(#cafe)"/>
+      <path d="M80 498 q30 -18 60 6" stroke="#c99a6b" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- ají -->
+      <path d="M470 330 q60 10 80 70 q-40 -20 -90 -50 z" fill="#E0442B"/><path d="M470 330 q-12 -8 -20 -24" stroke="#4c8a3a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- maíz -->
+      <g transform="rotate(-30 90 140)"><ellipse cx="90" cy="140" rx="34" ry="90" fill="#F3B83A"/><g fill="#ffd977"><circle cx="78" cy="90" r="6"/><circle cx="98" cy="100" r="6"/><circle cx="80" cy="120" r="6"/><circle cx="100" cy="135" r="6"/><circle cx="82" cy="155" r="6"/><circle cx="100" cy="175" r="6"/><circle cx="84" cy="190" r="6"/></g><path d="M60 210 q30 40 60 0" fill="#9bbf5a"/></g>
+    </svg>
+    <img src="portada.jpg" alt="Fotografía de comida latinoamericana de Savora" onerror="this.remove()">
+  </div>
+</section>
+
+<!-- ================= CLIENTES: cambia los nombres en la lista del script del final ================= -->
+<div class="clientes">
+  <p>Realizamos fotografía de alimentos para agencias y clientes en toda Europa</p>
+  <div class="cinta" id="cinta"></div>
+</div>
+
+<!-- ================= PORTAFOLIO ================= -->
+<!-- FOTOS: se cambian sin tocar el código. Sube a la carpeta fotos/ archivos llamados categoria-numero.jpg
+     (platos-1.jpg, postres-3.jpg...). Categorías: platos, mesas, aperitivos, postres, bebidas, cafes,
+     productos, rapida, restaurantes, gente, publicidad, paisajes. -->
+<section class="band" id="portafolio">
+  <div class="wrap">
+    <h2>Portafolio</h2>
+    <p class="intro">Cocina de Sudamérica y Centroamérica, bebidas, producto y publicidad. Elige una categoría.</p>
+    <div class="filtros" id="filtros"></div>
+    <div class="galeria" id="galeria"></div>
+    <p class="nota">Fotos de muestra de Pexels mientras preparamos las nuestras.</p>
+  </div>
+</section>
+
+<!-- ================= QUÉ HACEMOS ================= -->
+<section class="band oscuro" id="servicios">
+  <div class="wrap">
+    <h2>Qué hacemos</h2>
+    <p class="intro">Antes de entrar a un sitio, la gente mira sus fotos y reseñas en Google Maps. Te ayudamos a que lo que vean les abra el apetito.</p>
+    <div class="servicios" id="servicios-lista"></div>
+    <p class="europa">Trabajamos desde Madrid para <b>agencias, marcas y restaurantes en toda Europa</b>.</p>
+  </div>
+</section>
+
+<!-- ================= CÓMO TRABAJAMOS ================= -->
+<section class="band" id="como">
+  <div class="wrap">
+    <h2>Cómo trabajamos</h2>
+    <p class="intro">Un proceso claro, para que sepas en cada momento qué viene después.</p>
+    <div class="pasos">
+      <div><h3>Briefing</h3><p>Nos cuentas el proyecto, el uso de las fotos y tus referencias. Si no tienes briefing, lo armamos contigo.</p></div>
+      <div><h3>Propuesta</h3><p>Te enviamos presupuesto, número de imágenes, estilo visual y fechas de producción.</p></div>
+      <div><h3>Sesión</h3><p>Estilismo de alimentos, atrezo, luz y fotografía en estudio o en tu local.</p></div>
+      <div><h3>Edición y entrega</h3><p>Retoque profesional y entrega en los formatos que necesites: web, redes, impresión o gran formato.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIÉNES SOMOS (cambia el texto) ================= -->
+<section class="band" id="somos" style="padding-top:0">
+  <div class="wrap somos">
+    <div class="foto"><img src="nosotros.jpg" alt="El equipo de Savora" onerror="this.remove()"><div class="pie"><b>Vuestra foto aquí</b><small>nosotros.jpg</small></div></div>
+    <div>
+      <h2>Quiénes somos</h2>
+      <p>Somos Daniela y Juan, una pareja de emprendedores en Madrid con pasión por la fotografía, la edición y el diseño. Daniela lleva la parte comercial y la atención a cada cliente; Juan se encarga de la fotografía y la edición.</p>
+      <p>La cocina latinoamericana suele quedar olvidada por las grandes agencias. Por eso creamos Savora: un paquete sencillo, económico y cercano, con fotos espectaculares, tarjetas NFC para reseñas, apoyo en marketing y webs sencillas para reservar.</p>
+      <a class="btn" href="#presupuesto">Hablemos de tu proyecto</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORMULARIO DE PRESUPUESTO ================= -->
+<!-- Las solicitudes llegan a juandadm2496@gmail.com a través de FormSubmit.
+     La primera vez que alguien envíe el formulario, FormSubmit mandará un correo a esa dirección para activarlo. -->
+<section class="band presupuesto" id="presupuesto">
+  <div class="wrap">
+    <h2>Solicita tu presupuesto</h2>
+    <p class="intro">Cuéntanos tu proyecto y te respondemos con una propuesta.</p>
+    <form id="form" action="https://formsubmit.co/juandadm2496@gmail.com" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="Nueva solicitud de presupuesto - Savora">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <div><label for="empresa">Empresa o agencia</label><input id="empresa" name="Empresa o agencia" required></div>
+      <div><label for="contacto">Persona de contacto</label><input id="contacto" name="Persona de contacto" required></div>
+      <div><label for="correo">Correo electrónico</label><input id="correo" type="email" name="email" required></div>
+      <div><label for="telefono">Teléfono</label><input id="telefono" type="tel" name="Teléfono"></div>
+      <div class="ancho"><label for="tipo">Tipo de fotografía</label>
+        <select id="tipo" name="Tipo de fotografía" required>
+          <option value="">Elige una opción</option>
+          <option>Fotos para Google Maps</option>
+          <option>Restaurante o carta</option>
+          <option>Tarjetas NFC de reseñas</option>
+          <option>Página web sencilla</option>
+          <option>Paquete completo Savora</option>
+          <option>Publicidad (vallas, comerciales, campañas)</option>
+          <option>Producto o packaging</option>
+          <option>Bebidas, cafés y cócteles</option>
+          <option>Editorial o portadas</option>
+          <option>Redes sociales</option>
+          <option>Otro</option>
+        </select></div>
+      <div class="ancho"><label>¿Tienes briefing?</label>
+        <div class="radios">
+          <label><input type="radio" name="Tiene briefing" value="Sí" id="brief-si"> Sí</label>
+          <label><input type="radio" name="Tiene briefing" value="No" id="brief-no"> No</label>
+        </div></div>
+      <div class="ancho"><label for="archivos">Briefing o fotos de ejemplo</label>
+        <input id="archivos" type="file" name="attachment" accept=".pdf,.jpg,.jpeg,.png">
+        <p class="ayuda">PDF, JPG o PNG.</p></div>
+      <div class="ancho"><label for="detalles">Detalles del proyecto</label>
+        <textarea id="detalles" name="Detalles del proyecto" placeholder="Qué necesitas, cuántas fotos, para qué uso y para cuándo" required></textarea></div>
+      <div class="ancho check"><label><input type="checkbox" id="privacidad" required> Acepto la <a href="#legal">política de privacidad</a></label></div>
+      <div class="ancho"><button class="btn" type="submit">Enviar solicitud de presupuesto</button></div>
+      <p class="gracias" id="gracias" hidden>Esto es una vista previa: el formulario envía las solicitudes de verdad cuando la web está publicada en GitHub.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= PIE DE PÁGINA (cambia correo, teléfono y horario) ================= -->
+<footer class="band" id="contacto">
+  <div class="wrap">
+    <div class="pie-grid">
+      <div>
+        <p class="grande">¿Hablamos?</p>
+        <a class="btn" href="#presupuesto" style="display:inline-flex;color:#fff">Contáctanos</a>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <a href="mailto:hola@savora.com">hola@savora.com</a>
+        <a href="tel:+34600000000">+34 600 000 000</a>
+      </div>
+      <div>
+        <h3>Atención</h3>
+        <a>Lunes a viernes</a>
+        <a>9:00 a 19:00</a>
+        <a>Madrid, España</a>
+      </div>
+      <div id="legal">
+        <h3>Información</h3>
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="privacidad.html">Política de privacidad</a>
+        <a href="cookies.html">Política de cookies</a>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 Savora. Fotografía de alimentos en Madrid.</span><span>Correo y teléfono de ejemplo</span></div>
+  </div>
+</footer>
+
+<a class="btn flotante" href="#presupuesto">Pedir presupuesto</a>
+
+<script>
+{
+/* ===== NOMBRES DE CLIENTES (cámbialos por los reales) ===== */
+const clientes=['Cliente 1','Agencia 2','Restaurante 3','Marca 4','Cliente 5','Agencia 6'];
+
+/* ===== CATEGORÍAS: puedes añadir o quitar ===== */
+const cats={
+ platos:['Platos','#E0442B','#7a2214'],
+ mesas:['Mesas preparadas','#8a5432','#3b1f10'],
+ aperitivos:['Aperitivos y entrantes','#d9822b','#6b3a10'],
+ postres:['Postres','#d98aa0','#7a3550'],
+ bebidas:['Cócteles y jugos','#3f9a8a','#15433c'],
+ cafes:['Cafés','#7a4a2e','#2b1a13'],
+ productos:['Productos','#F3B83A','#8a5a10'],
+ rapida:['Comida rápida','#e0602b','#5e1f0c'],
+ restaurantes:['Restaurantes','#5a3423','#1e110b'],
+ gente:['Gente comiendo','#c4673f','#4a2416'],
+ publicidad:['Publicidad','#2f4fa8','#141f47'],
+ paisajes:['Paisajes y origen','#5b8a4a','#1f3a18']
+};
+
+/* ===== FOTOS =====
+   No hace falta tocar el código para cambiar fotos.
+   Cada foto vive en la carpeta fotos/ con el nombre categoria-numero.jpg
+   (por ejemplo platos-1.jpg, platos-2.jpg...). La web muestra todas las que encuentre,
+   en orden, hasta el primer número que falte. */
+const MAX=40;
+const encontradas={};
+const $=id=>document.getElementById(id);
+
+/* Clientes: se repiten dos veces para que la cinta no se corte */
+$('cinta').innerHTML=[...clientes,...clientes].map(c=>`<span>${c}</span>`).join('');
+
+/* Servicios */
+const servicios=[
+ ['Fotos para Google Maps','Platos, local y ambiente para tu ficha de Google, para que te elijan antes de entrar.'],
+ ['Tarjetas NFC de reseñas','Tus clientes acercan el móvil a la tarjeta y te dejan una reseña en segundos.'],
+ ['Restaurantes y cartas','Platos, menús y espacios para tu carta, web, delivery y redes.'],
+ ['Webs sencillas de reservas','Una página fácil para que tus clientes vean tu carta y reserven.'],
+ ['Acompañamiento en marketing','Ideas y apoyo para que tus fotos se muevan en redes y atraigan clientes.'],
+ ['Publicidad y producto','Campañas, vallas, portadas y producto: galletas, yogures, cafés, jugos y más.']
+];
+$('servicios-lista').innerHTML=servicios.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+/* Filtros y galería */
+let actual='todas';
+const filtros=[['todas','Todas'],...Object.entries(cats).map(([k,v])=>[k,v[0]])];
+function pintarFiltros(){
+ $('filtros').innerHTML=filtros.map(f=>`<button data-c="${f[0]}" class="${f[0]===actual?'activo':''}">${f[1]}</button>`).join('');
+}
+function pintarGaleria(){
+ const lista=Object.keys(cats).filter(k=>actual==='todas'||k===actual).flatMap(k=>(encontradas[k]||[]).map(n=>[k,n]));
+ $('galeria').innerHTML=lista.length?lista.map(([k,n])=>{
+  const c=cats[k];
+  return `<div class="foto" style="background:linear-gradient(150deg,${c[1]},${c[2]})"><img src="fotos/${k}-${n}.jpg" alt="${c[0]}" loading="lazy"><div class="pie"><small>${c[0]}</small></div></div>`;
+ }).join(''):'<p class="nota">Aún no hay fotos en esta categoría.</p>';
+}
+function buscar(k,n){
+ if(n>MAX)return;
+ const img=new Image();
+ img.onload=()=>{(encontradas[k]=encontradas[k]||[]).push(n);pintarGaleria();buscar(k,n+1);};
+ img.src=`fotos/${k}-${n}.jpg`;
+}
+function elegir(c){actual=c;pintarFiltros();pintarGaleria();}
+$('filtros').addEventListener('click',e=>{const b=e.target.closest('button');if(b)elegir(b.dataset.c);});
+pintarFiltros();pintarGaleria();Object.keys(cats).forEach(k=>buscar(k,1));
+
+/* Panel del botón Menú */
+$('lista-mas').innerHTML=Object.entries(cats).map(([k,v])=>`<a href="#portafolio" data-c="${k}">${v[0]}</a>`).join('');
+const panel=$('panel-mas'),velo=$('velo');
+function abrir(){panel.classList.add('abierto');velo.hidden=false;}
+function cerrar(){panel.classList.remove('abierto');velo.hidden=true;}
+$('mas-btn').onclick=abrir;$('cerrar').onclick=cerrar;velo.onclick=cerrar;
+panel.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.c)elegir(a.dataset.c);cerrar();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar();});
+
+/* Formulario: mientras no pongáis vuestro correo, solo muestra el mensaje de vista previa */
+$('form').addEventListener('submit',e=>{
+ if(location.protocol!=='https:'||!location.hostname.endsWith('github.io')){e.preventDefault();$('gracias').hidden=false;}
+});
+}
+</script>
+</body>
+</html>
