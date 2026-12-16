@@ -99,6 +99,25 @@ nav.principal a:hover{color:var(--papaya)}
 .europa{margin-top:34px;font-family:'Gloock',serif;font-size:clamp(24px,3vw,34px);line-height:1.2;max-width:860px}
 .europa b{color:var(--verde);font-weight:400}
 
+/* ===== GOOGLE MAPS Y WEBS SENCILLAS ===== */
+.maps{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.maps .pasos{grid-template-columns:1fr;gap:18px;margin-top:22px}
+.ficha{background:#fff;border-radius:24px;padding:22px;box-shadow:0 14px 40px rgba(30,42,46,.12);max-width:380px;justify-self:center;width:100%}
+.ficha .fotos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;height:180px;border-radius:14px;overflow:hidden;margin-bottom:14px}
+.ficha .fotos div{background:var(--crema) center/cover no-repeat}
+.ficha .fotos div:first-child{grid-row:1/3}
+.ficha h3{font-size:24px;margin-bottom:4px}
+.ficha .estrellas{color:#F5A524;font-size:18px;letter-spacing:2px}
+.ficha .estrellas span{color:var(--suave);font-size:14px;letter-spacing:0;margin-left:6px}
+.ficha .nfc{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px;border-radius:14px;background:var(--crema);font-size:14px}
+.ficha .nfc b{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:var(--verde);color:#fff;font-size:13px}
+.aviso-maps{font-size:13px;color:var(--suave);margin-top:14px}
+.webs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-top:26px}
+.webs div{background:#fff;border-radius:20px;padding:24px;border-top:4px solid var(--maiz)}
+.webs h3{font-size:23px;margin-bottom:6px}
+.webs p{color:var(--suave);font-size:15px}
+@media(max-width:820px){.maps{grid-template-columns:1fr}}
+
 /* ===== CÓMO TRABAJAMOS ===== */
 .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:24px;margin-top:30px;counter-reset:paso}
 .pasos div{border-top:4px solid var(--maiz);padding-top:16px}
@@ -150,7 +169,10 @@ footer .grande{font-family:'Gloock',serif;font-size:clamp(34px,5vw,58px);margin-
   <nav class="principal">
     <a href="#portafolio">Portafolio</a>
     <a href="#servicios">Qué hacemos</a>
-    <a href="#como">Cómo trabajamos</a>
+    <a href="#maps">Google Maps</a>
+    <a href="#maps">Google Maps y reseñas</a>
+  <a href="#webs">Webs sencillas</a>
+  <a href="#como">Cómo trabajamos</a>
     <a href="#somos">Quiénes somos</a>
   </nav>
   <div class="der">
@@ -260,6 +282,41 @@ footer .grande{font-family:'Gloock',serif;font-size:clamp(34px,5vw,58px);margin-
     <p class="intro">Antes de entrar a un sitio, la gente mira sus fotos y reseñas en Google Maps. Te ayudamos a que lo que vean les abra el apetito.</p>
     <div class="servicios" id="servicios-lista"></div>
     <p class="europa">Trabajamos desde Madrid para <b>agencias, marcas y restaurantes en toda Europa</b>.</p>
+  </div>
+</section>
+
+<!-- ================= GOOGLE MAPS: FOTOS + TARJETAS NFC ================= -->
+<section class="band" id="maps">
+  <div class="wrap maps">
+    <div>
+      <h2>Que te encuentren en Google Maps</h2>
+      <p class="intro">Antes de entrar a un restaurante, la gente mira sus fotos y sus reseñas en Google. Juntamos dos cosas que ayudan a que tu ficha destaque y te elijan.</p>
+      <div class="pasos">
+        <div><h3>Fotos que abren el apetito</h3><p>Fotografiamos tus platos, tu local y tu ambiente, y las dejamos listas para tu ficha de Google. Una ficha con buenas fotos recibe más visitas y más clics para llegar.</p></div>
+        <div><h3>Tarjetas NFC para reseñas</h3><p>Tus clientes acercan el móvil a la tarjeta, en la mesa o en la caja, y se abre directamente la página para dejar su reseña. Sin buscar nada y en pocos segundos.</p></div>
+        <div><h3>Más reseñas, más visibilidad</h3><p>Google tiene en cuenta cuántas reseñas tienes y lo completa que está tu ficha. Más reseñas y mejores fotos ayudan a que aparezcas más arriba cuando alguien busca dónde comer cerca.</p></div>
+      </div>
+    </div>
+    <div class="ficha" aria-hidden="true">
+      <div class="fotos"><div id="ficha-1"></div><div id="ficha-2"></div><div id="ficha-3"></div></div>
+      <h3>Tu restaurante</h3>
+      <div class="estrellas">★★★★★<span>Reseñas de tus clientes</span></div>
+      <div class="nfc"><b>NFC</b>Acerca el móvil y deja tu reseña en segundos</div>
+    </div>
+  </div>
+  <div class="wrap"><p class="aviso-maps">La posición en Google depende de muchos factores; las fotos y las reseñas ayudan, pero nadie puede garantizar un puesto concreto.</p></div>
+</section>
+
+<!-- ================= WEBS SENCILLAS ================= -->
+<section class="band oscuro" id="webs">
+  <div class="wrap">
+    <h2>Webs sencillas para tu negocio</h2>
+    <p class="intro">Una página fácil de usar desde el móvil, con nuestras fotos, para que tus clientes te conozcan y reserven sin llamar.</p>
+    <div class="webs">
+      <div><h3>Reservas</h3><p>Un botón para reservar mesa por WhatsApp, por teléfono o con un formulario, siempre a mano.</p></div>
+      <div><h3>Tu carta y tus productos</h3><p>Muestra tus platos estrella, tu carta o lo que vendes para llevar, con fotos que dan ganas de ir.</p></div>
+      <div><h3>Eventos especiales</h3><p>Anuncia una noche temática, un menú de temporada o una celebración, y cámbialo cuando quieras.</p></div>
+    </div>
   </div>
 </section>
 
@@ -401,6 +458,9 @@ const V='?v='+Math.floor(Date.now()/600000);
 document.querySelectorAll('img[src$=".jpg"]').forEach(i=>{i.src=i.getAttribute('src')+V;});
 const encontradas={};
 const $=id=>document.getElementById(id);
+
+/* Fotos de la ficha de ejemplo de Google Maps */
+[['ficha-1','platos-1.jpg'],['ficha-2','restaurantes-4.jpg'],['ficha-3','postres-1.jpg']].forEach(([id,f])=>{const el=$(id);if(el)el.style.backgroundImage=`url(${f}${V})`;});
 
 /* Clientes: se repiten dos veces para que la cinta no se corte */
 $('cinta').innerHTML=[...clientes,...clientes].map(c=>`<span>${c}</span>`).join('');
