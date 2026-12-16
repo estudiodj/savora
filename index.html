@@ -387,8 +387,9 @@ footer .grande{font-family:'Gloock',serif;font-size:clamp(34px,5vw,58px);margin-
       <div class="ancho"><label for="detalles">Detalles del proyecto</label>
         <textarea id="detalles" name="Detalles del proyecto" placeholder="Qué necesitas, cuántas fotos, para qué uso y para cuándo" required></textarea></div>
       <div class="ancho check"><label><input type="checkbox" id="privacidad" required> Acepto la <a href="#legal">política de privacidad</a></label></div>
-      <div class="ancho"><button class="btn" type="submit">Enviar solicitud de presupuesto</button></div>
-      <p class="gracias" id="gracias" hidden>Esto es una vista previa: el formulario envía las solicitudes de verdad cuando la web está publicada en GitHub.</p>
+      <div class="ancho"><button class="btn" type="submit" id="enviar">Enviar solicitud de presupuesto</button></div>
+      <p class="gracias" id="gracias" hidden>¡Gracias! Hemos recibido tu solicitud y te responderemos muy pronto.</p>
+      <div class="gracias" id="fallo" hidden>No hemos podido enviar tu solicitud ahora mismo. Escríbenos por WhatsApp y te respondemos enseguida.<br><br><a class="btn" id="fallo-wa" href="https://wa.me/34637007813" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>
     </form>
   </div>
 </section>
@@ -404,7 +405,7 @@ footer .grande{font-family:'Gloock',serif;font-size:clamp(34px,5vw,58px);margin-
       <div>
         <h3>Contacto</h3>
         <a href="mailto:juandadm2496@gmail.com">juandadm2496@gmail.com</a>
-        <a href="tel:+34637007813">+34 637 00 78 13</a>
+        <a href="https://wa.me/34637007813" target="_blank" rel="noopener">WhatsApp: +34 637 00 78 13</a>
       </div>
       <div>
         <h3>Atención</h3>
@@ -514,9 +515,28 @@ $('mas-btn').onclick=abrir;$('cerrar').onclick=cerrar;velo.onclick=cerrar;
 panel.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.c)elegir(a.dataset.c);cerrar();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar();});
 
-/* Formulario: mientras no pongáis vuestro correo, solo muestra el mensaje de vista previa */
-$('form').addEventListener('submit',e=>{
- if(location.protocol!=='https:'||!location.hostname.endsWith('github.io')){e.preventDefault();$('gracias').hidden=false;}
+/* Formulario: se envía al correo con FormSubmit sin salir de la página.
+   Si FormSubmit tarda más de 20 segundos o falla, ofrece enviar la solicitud por WhatsApp.
+   Si el cliente adjunta un archivo, se envía de la forma normal para que el archivo llegue. */
+const form=$('form');
+function textoWhatsApp(){
+ const d=new FormData(form);let t='Hola Savora, quiero pedir un presupuesto.';
+ for(const [k,v] of d){if(k.startsWith('_')||typeof v!=='string'||!v)continue;t+='\n'+k+': '+v;}
+ return 'https://wa.me/34637007813?text='+encodeURIComponent(t);
+}
+form.addEventListener('submit',e=>{
+ const publicada=location.protocol==='https:'&&location.hostname.endsWith('github.io');
+ const archivo=$('archivos').files.length>0;
+ if(publicada&&archivo)return;
+ e.preventDefault();
+ $('gracias').hidden=true;$('fallo').hidden=true;
+ if(!publicada){$('gracias').textContent='Vista previa: en la web publicada, la solicitud llega a vuestro correo.';$('gracias').hidden=false;return;}
+ const b=$('enviar');b.disabled=true;b.textContent='Enviando…';
+ const ctrl=new AbortController();const reloj=setTimeout(()=>ctrl.abort(),20000);
+ fetch(form.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',body:new FormData(form),headers:{Accept:'application/json'},signal:ctrl.signal})
+  .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;form.reset();$('gracias').hidden=false;})
+  .catch(()=>{$('fallo-wa').href=textoWhatsApp();$('fallo').hidden=false;})
+  .finally(()=>{clearTimeout(reloj);b.disabled=false;b.textContent='Enviar solicitud de presupuesto';});
 });
 }
 </script>
